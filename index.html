@@ -1063,19 +1063,19 @@ function setStatus(){
 async function boot(){
   render();setStatus();
   const c=window.claude;
-  if(!c||!c.use){S.mode='local';loadLocal();S.loaded=true;setStatus();render();return}
+  if(!c||!c.use){S.mode='local';loadLocal();hashImport();S.loaded=true;setStatus();render();return}
   const timer=setTimeout(()=>{if(!S.loaded){S.mode='slow';setStatus()}},10000);
   try{
     const [d,u]=await Promise.all([c.use('db'),c.use('user')]);
     c.use('downloads').then(x=>{dl=x}).catch(()=>{});c.use('assets').then(x=>{AS=x}).catch(()=>{});
-    if(!d||!u){clearTimeout(timer);S.mode='local';loadLocal();S.loaded=true;setStatus();render();return}
+    if(!d||!u){clearTimeout(timer);S.mode='local';loadLocal();hashImport();S.loaded=true;setStatus();render();return}
     const id=await u.id();db=d;base='data/users/'+id;
     const seen=new Set();const ok=k=>{seen.add(k);if(seen.size>=4&&!S.loaded){S.loaded=true;clearTimeout(timer);S.mode='cloud';setStatus()}render()};
     for(const k of ['bike','items','trips']){
       db.collection(base+'/lists/'+k).onSnapshot(s=>{S[k]=s.docs.map(x=>({...x.data(),id:x.id}));ok(k)},e=>{toast('Could not load '+k)});
     }
     db.collection(base).doc('profile').onSnapshot(s=>{if(s.exists)Object.assign(S.prof,s.data());ok('prof')},e=>{ok('prof')});
-  }catch(e){clearTimeout(timer);S.mode='local';loadLocal();S.loaded=true;setStatus();render()}
+  }catch(e){clearTimeout(timer);S.mode='local';loadLocal();hashImport();S.loaded=true;setStatus();render()}
 }
 
 /* bike maths */
@@ -1397,17 +1397,16 @@ function settingsSheet(){
   const p=S.prof;
   open(head('Bike settings')+`<div class="sb"><div class="fgrid">${fld('name','Bike',p.name,{w:1,ph:'e.g. Royal Enfield Classic 350'})}${fld('owner','Rider',p.owner,{w:1})}${fld('colour','Colour',p.colour,{ph:'e.g. Atlantic Blue'})}${fld('engine','Engine',p.engine,{ph:'e.g. 399 cc'})}${fld('reg','Registration',p.reg,{ph:'e.g. KA 01 AB 1234'})}${fld('tank','Tank size',p.tank,{type:'number',im:'decimal',unit:'L',step:'any'})}${fld('interval','Service every',p.interval,{type:'number',im:'numeric',unit:'km',w:1})}</div>
   <h3 style="font-size:18px;margin:22px 0 6px">Backup</h3><p style="margin:0 0 12px;color:var(--mute);font-size:14px">Save everything as one JSON file, or bring one back in. Importing adds to what is here and updates entries with the same id.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="exp" ${dl?'':'hidden'}>Save backup file</button><button class="btn" type="button" id="cpy">Copy backup as text</button><label class="btn" style="cursor:pointer">Import backup<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="exp" ${dl?'':'hidden'}>Save backup file</button><button class="btn" type="button" id="cpy">Copy backup as text</button><label class="btn" style="cursor:pointer">Import backup<input type="file" id="imp" accept=".json,application/json,text/plain" hidden></label></div>
+  <textarea id="impTxt" rows="3" placeholder="Or paste backup text here" style="width:100%;margin-top:12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:10px 12px;font-size:14px;resize:vertical"></textarea><button class="btn" type="button" id="impGo" style="margin-top:8px">Import pasted text</button>
   <div class="sf"><button class="btn" type="button" data-close>Cancel</button><button class="btn pri" type="submit">Save</button></div></div>`,fd=>{
     S.prof={...S.prof,owner:(fd.get('owner')||'').trim(),colour:(fd.get('colour')||'').trim(),engine:(fd.get('engine')||'').trim(),name:(fd.get('name')||'').trim()||'My bike',reg:(fd.get('reg')||'').trim(),tank:N(fd.get('tank'))||0,interval:N(fd.get('interval'))||3000};saveProf();toast('Settings saved');
   });
   const data=()=>JSON.stringify({app:'garage-vault',v:1,exported:today(),prof:S.prof,bike:S.bike,items:S.items,trips:S.trips},null,1);
   const ex=$('#exp');if(ex)ex.onclick=async()=>{try{await dl.save({filename:'garage-vault-'+today()+'.json',data:data()});toast('Backup saved')}catch(e){toast('Download was not saved')}};
   $('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText(data());toast('Backup copied')}catch(e){toast('Copy was blocked')}};
-  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());let n=0;
-    for(const k of ['bike','items','trips'])for(const r of (Array.isArray(j[k])?j[k]:[]))if(r&&r.id&&typeof r==='object'){await put(k,{...r});n++}
-    if(j.prof&&typeof j.prof==='object'){S.prof={...S.prof,...j.prof};await saveProf()}
-    toast(n+' entries imported');close()}catch(e){toast('That file is not a backup')}};
+  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const n=await applyBackup(JSON.parse(await f.text()));toast(n+' entries imported');close()}catch(e){toast('That file is not a backup')}};
+  $('#impGo').onclick=async()=>{const t=$('#impTxt').value.trim();if(!t){toast('Paste the backup text first');return}try{const n=await applyBackup(JSON.parse(t));toast(n+' entries imported');close()}catch(e){toast('That text is not a backup')}};
 }
 
 /* toast, nav, render */
@@ -1941,6 +1940,12 @@ document.addEventListener('click',e=>{
   else if(t.dataset.quick){itemSheet(null,QUICK[+t.dataset.quick])}
 });
 dlg.addEventListener('close',()=>{TV.on=false;dlg.classList.remove('wide')});
+const IMP=location.hash.startsWith('#import=')?location.hash.slice(8):'';
+async function applyBackup(j){if(!j||typeof j!=='object')throw new Error('no');let n=0;
+  for(const k of ['bike','items','trips'])for(const r of (Array.isArray(j[k])?j[k]:[]))if(r&&r.id&&typeof r==='object'){await put(k,{...r});n++}
+  if(j.prof&&typeof j.prof==='object'){S.prof={...S.prof,...j.prof};await saveProf()}return n}
+function hashImport(){if(!IMP)return;try{const b=atob(IMP.replace(/-/g,'+').replace(/_/g,'/'));const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));
+  applyBackup(j).then(n=>toast(n+' entries imported. Your data is on this device now.')).catch(()=>toast('That import link is broken'))}catch(e){toast('That import link is broken')}}
 /* phone layout: travel-app style screens, built from the same data */
 const MQ=matchMedia('(max-width:600px)');
 const CHV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
