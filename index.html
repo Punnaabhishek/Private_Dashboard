@@ -863,6 +863,59 @@ dialog.wide .td-map{height:36dvh}
 .td-act #tEdit{order:9;margin-top:16px;border:1px solid #34343a;border-radius:14px;justify-content:center;background:#1d1d20;font-weight:600}
 .td-act #tEdit::after{display:none}
 }
+/* phone ride screen */
+@media(max-width:600px){
+dialog.tm{background:#121214}
+.th{position:relative;height:min(62dvh,520px);overflow:hidden;background:var(--sea);color:#fff;isolation:isolate}
+.th>img,.th>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.th::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#121214 0%,#121214cc 14%,#0006 42%,transparent 64%);z-index:-1}
+.hbtn{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));width:36px;height:36px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;border:0;cursor:pointer;z-index:2}
+.hbtn svg{width:19px;height:19px}.hbtn.l{left:16px}.hbtn.r{right:16px}
+.th .in{position:absolute;left:20px;right:20px;bottom:22px}
+.th h1{font:800 clamp(44px,14vw,58px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere;text-shadow:0 2px 18px #0007}
+.th .dt{display:flex;align-items:center;gap:7px;font-size:15px;margin-top:8px;font-weight:500}
+.th .ps{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.th .ps span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:6px 10px;border-radius:9px;background:#1c1c20b3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:default}
+.th .ps svg{width:17px;height:17px;color:#38a8ff}
+.th .ps .add{cursor:pointer;background:#2f7bffcc}.th .ps .add svg{color:#fff}
+.tdm{padding:16px 16px 28px}
+.t3{display:flex;gap:8px;margin-bottom:6px}
+.t3 button{border:0;border-radius:999px;padding:10px 18px;font:500 16.5px "Inter",sans-serif;background:#1f1f22;color:#d8d8dc;cursor:pointer}
+.t3 button[aria-pressed=true]{background:#38383d;color:#fff}
+.tsh{display:flex;align-items:center;gap:10px;margin:18px 2px 10px}
+.tsh h3{display:flex;align-items:center;gap:8px;font:600 22px/1.2 "Inter Tight",sans-serif;min-width:0;flex-wrap:wrap}
+.tsh .cp{margin-left:auto;font-size:13.5px;color:#d0d0d5;padding:4px 9px;border-radius:8px;background:#232327;white-space:nowrap}
+.mc2{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:#1c1c1f;border:0;border-radius:20px;padding:16px 18px;margin-bottom:10px}
+button.mc2{cursor:pointer}
+.mc2 h4{display:flex;align-items:center;gap:9px;font:500 18.5px/1.25 "Inter",sans-serif;margin:0}
+.mc2 h4 svg{width:21px;height:21px;color:#38a8ff;flex:none}
+.mc2 .tag{margin-left:auto;color:#38a8ff;font-size:14.5px;font-weight:500;white-space:nowrap}
+.mc2 .tag.b{color:var(--mute)}
+.chs2{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chs2:empty{display:none}
+.chs2 span{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:#cfcfd4;padding:5px 9px;border-radius:8px;background:#29292d}
+.chs2 svg{width:15px;height:15px}
+.mc2 .tt{margin:2px 0 0}
+.mc2 .tt .tm{font-size:46px}
+.mc2 .tt .mid svg{width:28px;height:28px}
+.pdot.b{background:var(--blue)}
+.sub2{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.f3 b{display:block;font:600 21px/1.15 "Inter Tight",sans-serif;white-space:nowrap}
+.f3 em{font-style:normal;font-size:13px;color:var(--mute);font-weight:500}
+.f3 small{color:var(--mute);font-size:12.5px}
+.nt{margin:10px 0 0;color:#d6d6db;font-size:15px;white-space:pre-wrap}
+.rmap{position:relative;height:340px;border-radius:20px;overflow:hidden;background:var(--sea);margin:12px 0 10px}
+.rmap .mapw{position:absolute;inset:0}
+.rmap .mnote{display:none}
+.mc2 .mrow{margin-top:12px;padding-bottom:0}
+.big2{font:600 28px/1.15 "Inter Tight",sans-serif;margin-top:10px}
+.big2 small{font-size:16px;color:var(--mute);font-weight:500}
+.tot{display:flex;align-items:center;justify-content:space-between;background:#0f2a1a}
+.tot span{color:#bfe9cf}.tot b{font:600 22px "Inter Tight",sans-serif;color:#5fe39a}
+.tda{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tda .btn{justify-content:center;min-height:50px;border-radius:14px;background:#1d1d20;border:1px solid #34343a;color:var(--ink);font-weight:600}
+}
 </style>
 </head>
 <body>
@@ -1777,10 +1830,11 @@ function renderTrips(){
     else if(JM.sig!==sig){JM.sig=sig;jMap.fit()}else jMap.draw()}
   // cards
   $('#jList').innerHTML=list.length?`<div class="tcards">${list.map((t,i)=>{const c=cs[i];
-    return `<button type="button" class="tc ${t.id===S.jsel?'on':''}" data-trip="${esc(t.id)}">${t.photo?`<img src="${esc(blob(t.photo))}" alt="" loading="lazy">`:staticMap(t)}<div class="in"><div class="fr">From ${esc(t.from)}</div><h3>${esc(t.to)}</h3><div class="dt">${esc(fmtDs(c.s))}${c.e!==c.s?`<span class="arr">${ARR}</span>${esc(fmtDs(c.e))}`:''}${t.startTime?' · '+esc(t.startTime):''}</div><div class="ps">${c.km?`<span>${kmS(c.km)} km</span>`:''}${c.mins?`<span>${esc(hmFmt(c.mins))}</span>`:''}${c.fills.length?`<span>${c.fills.length} fill${c.fills.length===1?'':'s'}</span>`:''}${t.track?'<span>GPS route</span>':''}</div></div></button>`}).join('')}</div>`:`<div class="quick"><h3>No rides${S.jy?' in '+esc(S.jy):' yet'}</h3><p>Each ride becomes a card with its route drawn on the map of India.</p><button class="btn pri" type="button" data-jnew="1">Add a trip</button></div>`;
+    return `<button type="button" class="tc ${t.id===S.jsel?'on':''}" data-trip="${esc(t.id)}">${t.photo?`<img src="${esc(phSrc(t.photo))}" alt="" loading="lazy">`:staticMap(t)}<div class="in"><div class="fr">From ${esc(t.from)}</div><h3>${esc(t.to)}</h3><div class="dt">${esc(fmtDs(c.s))}${c.e!==c.s?`<span class="arr">${ARR}</span>${esc(fmtDs(c.e))}`:''}${t.startTime?' · '+esc(t.startTime):''}</div><div class="ps">${c.km?`<span>${kmS(c.km)} km</span>`:''}${c.mins?`<span>${esc(hmFmt(c.mins))}</span>`:''}${c.fills.length?`<span>${c.fills.length} fill${c.fills.length===1?'':'s'}</span>`:''}${t.track?'<span>GPS route</span>':''}</div></div></button>`}).join('')}</div>`:`<div class="quick"><h3>No rides${S.jy?' in '+esc(S.jy):' yet'}</h3><p>Each ride becomes a card with its route drawn on the map of India.</p><button class="btn pri" type="button" data-jnew="1">Add a trip</button></div>`;
 }
 const TV={t:null,on:false,m:null};
 function tripView(t){
+  if(MQ.matches)return tripViewM(t);
   t=S.trips.find(x=>x.id===t.id)||t;S.jsel=t.id;TV.t=t;TV.on=true;
   const c=tripCalc(t),p=S.prof,d0=pd(c.s);
   const kind=c.days>1?`${c.days} days`:t.startTime&&t.endTime&&t.endTime<t.startTime?'Overnight':(t.startTime&&+t.startTime.slice(0,2)>=19)?'Night ride':'Day ride';
@@ -1797,8 +1851,8 @@ function tripView(t){
     <div class="tf"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>${c.mins?esc(hmFmt(c.mins)):'—'}</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${c.km?kmS(c.km)+' km':'—'}</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${kind==='Day ride'?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>':'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'}</svg>${esc(kind)}</span></div>
     <div class="t4">${t4.map(x=>`<div><div class="l">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>
     <div>${rows.map(r=>`<div class="lrow"><span>${esc(r[0])}</span><span class="x">${esc(r[1])}</span></div>`).join('')}${t.notes?`<div class="lrow" style="align-items:flex-start"><span>Notes</span><span class="x" style="white-space:normal;text-align:right">${esc(t.notes)}</span></div>`:''}</div>
-    ${t.photo?`<img class="tphoto" src="${esc(blob(t.photo))}" alt="Photo from ${esc(t.to)}">`:''}
-    <div class="td-act">${AS?`<label class="btn">${t.photo?'Change photo':'Add a photo'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" id="tPhoto" hidden></label>`:''}<label class="btn">${t.track?'Replace GPS route':'Attach GPS route (.gpx)'}<input type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" id="tGpx" hidden></label><button type="button" class="btn" id="tCopy">Copy summary</button><button type="button" class="btn pri" id="tEdit">Edit trip</button></div>
+    ${t.photo?`<img class="tphoto" src="${esc(phSrc(t.photo))}" alt="Photo from ${esc(t.to)}">`:''}
+    <div class="td-act"><label class="btn">${t.photo?'Change photo':'Add a photo'}<input type="file" accept="image/*" id="tPhoto" hidden></label><label class="btn">${t.track?'Replace GPS route':'Attach GPS route (.gpx)'}<input type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" id="tGpx" hidden></label><button type="button" class="btn" id="tCopy">Copy summary</button><button type="button" class="btn pri" id="tEdit">Edit trip</button></div>
    </div>`,null,true);
   $('#tEdit').onclick=()=>tripSheet(t);
   $('#tCopy').onclick=async()=>{try{await navigator.clipboard.writeText(sum);toast('Trip summary copied')}catch(e){toast('Copy was blocked')}};
@@ -1826,9 +1880,11 @@ async function gpxFile(t,f){
   }catch(e){toast('That file could not be read as GPX')}
 }
 async function photoFile(t,f){
-  if(!AS){toast('Photos can be added when the app is open in Claude');return}
-  try{toast('Uploading photo…');const a=await AS.upload(f);const r={...(S.trips.find(x=>x.id===t.id)||t),photo:a.id};await put('trips',r);toast('Photo added');tripView(r)}
-  catch(e){toast(e&&e.message?String(e.message).slice(0,90):'The photo did not upload')}
+  try{let id;
+    if(AS){toast('Uploading photo…');id=(await AS.upload(f)).id}
+    else{toast('Adding photo…');const d=await shrink(f);id='loc:'+t.id+':'+Date.now();await phPut(id,d)}
+    const r={...(S.trips.find(x=>x.id===t.id)||t),photo:id};await put('trips',r);toast(AS?'Photo added':'Photo added on this device');tripView(r)}
+  catch(e){toast(e&&e.message?String(e.message).slice(0,90):'The photo was not added')}
 }
 function placeField(id,label,val,xyv,ph,req){
   return `<label class="f w ac">${label}<input id="${id}" name="${id}" value="${esc(val||'')}" placeholder="${esc(ph)}" autocomplete="off" ${req?'required':''} ${id==='from'?'autofocus':''}><input type="hidden" name="${id}xy" id="${id}xy" value="${esc(xyv||'')}"><ul class="sug" id="${id}Sug" role="listbox"></ul><span id="${id}Ok"></span></label>`;
@@ -2013,7 +2069,7 @@ function mTrips(){
   let h='';
   if(!n)h=`<button type="button" class="mtc empty" data-qa="trip"><div class="in"><h3>First ride</h3><div class="dt">Add a trip and it shows here with its route</div></div></button>`;
   else h=all.map((t,i)=>{const c=tripCalc(t);
-    return `<button type="button" class="mtc" data-trip="${esc(t.id)}">${t.photo?`<img src="${esc(blob(t.photo))}" alt="" loading="lazy">`:staticMap(t)}<div class="in"><div class="fr">From ${esc(t.from)}</div><h3>${esc(t.to)}</h3><div class="dt">${esc(fmtDs(c.s))}${c.e!==c.s?ARRc+esc(fmtDs(c.e)):''}${t.startTime?' · '+esc(t.startTime):''}</div><div class="ps"><span>${SV(MI.bike)}${c.km?kmS(c.km)+' km':'— km'}</span><span>${SV(MI.clock)}${c.mins?hmFmt(c.mins):'--'}</span></div></div></button><div class="pg"><b>${pad2(i+1)}</b> / ${pad2(n)}</div>`}).join('');
+    return `<button type="button" class="mtc" data-trip="${esc(t.id)}">${t.photo?`<img src="${esc(phSrc(t.photo))}" alt="" loading="lazy">`:staticMap(t)}<div class="in"><div class="fr">From ${esc(t.from)}</div><h3>${esc(t.to)}</h3><div class="dt">${esc(fmtDs(c.s))}${c.e!==c.s?ARRc+esc(fmtDs(c.e)):''}${t.startTime?' · '+esc(t.startTime):''}</div><div class="ps"><span>${SV(MI.bike)}${c.km?kmS(c.km)+' km':'— km'}</span><span>${SV(MI.clock)}${c.mins?hmFmt(c.mins):'--'}</span></div></div></button><div class="pg"><b>${pad2(i+1)}</b> / ${pad2(n)}</div>`}).join('');
   h+=`<h2 class="msec">Travel log</h2>`;
   $('#mTrips').innerHTML=h;
   const list=S.jy?all.filter(t=>t.start.startsWith(S.jy)):all,towns=new Set(),states=new Set();
@@ -2040,6 +2096,60 @@ document.addEventListener('click',e=>{
 $('#vTrips').addEventListener('click',e=>{const q=e.target.closest('[data-qa]');if(q)tripSheet(null)});
 $('#vInv').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)goAlert(g.dataset.go)});
 MQ.addEventListener('change',()=>{render();if(S.view==='home')requestAnimationFrame(()=>{drawCyl();drawArea()})});
+/* photos kept on this device when Claude storage is not there */
+const PHO={};let _idb=null;
+const idbOpen=()=>_idb||(_idb=new Promise((res,rej)=>{const r=indexedDB.open('gv-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+function phLoadAll(){try{idbOpen().then(d=>{const rq=d.transaction('p').objectStore('p').openCursor();let n=0;rq.onsuccess=()=>{const c=rq.result;if(c){PHO[c.key]=c.value;n++;c.continue()}else if(n)render()}}).catch(()=>{})}catch(e){}}
+async function phPut(k,v){const d=await idbOpen();await new Promise((res,rej)=>{const tx=d.transaction('p','readwrite');tx.objectStore('p').put(v,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});PHO[k]=v}
+const phSrc=id=>!id?'':String(id).startsWith('loc:')?(PHO[id]||''):blob(id);
+function shrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const m=1400,sc=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8))};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('That photo could not be read'))};im.src=u})}
+/* phone ride screen: photo hero, tabs, cards */
+const CAM='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>';
+function tripViewM(t){
+  t=S.trips.find(x=>x.id===t.id)||t;S.jsel=t.id;TV.t=t;TV.on=true;TV.m=null;
+  const c=tripCalc(t),p=S.prof,reg=fmtReg(p.reg),tab=TV.tab||'ride',ph=phSrc(t.photo);
+  const kind=c.days>1?`${c.days} days`:t.startTime&&t.endTime&&t.endTime<t.startTime?'Overnight':(t.startTime&&+t.startTime.slice(0,2)>=19)?'Night ride':'Day ride';
+  const d0=pd(c.s),dl=d0.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const sum=`${t.from} → ${t.to}\n${fmtD(c.s)}${c.e!==c.s?' to '+fmtD(c.e):''}${t.startTime?'\n'+t.startTime+(t.endTime?' → '+t.endTime:''):''}\n${kmS(c.km)} km${c.mins?' · '+hmFmt(c.mins):''}${c.burnt?' · ≈ '+fx(c.burnt)+' L petrol':''}\n${p.name||'My bike'}`;
+  const chip=(ic,x)=>`<span>${SV(ic)}${esc(x)}</span>`;
+  const ride=`<div class="tsh"><h3>${esc(t.from)}<span class="dotarr">${ARR}</span>${esc(t.to)}</h3><span class="cp">${esc(fmtDs(c.s))}</span></div>
+    <div class="mc2"><h4>${SV(MI.bike)}${esc(p.name||'My bike')}<span class="tag">${esc(kind)}</span></h4><div class="chs2">${reg?chip(MI.list,reg):''}${N(t.startOdo)||N(t.endOdo)?chip(ICN.odo,`${N(t.startOdo)?kmS(N(t.startOdo)):'—'} → ${N(t.endOdo)?kmS(N(t.endOdo)):'—'} km`):''}</div></div>
+    <div class="mc2"><div class="tt"><div><div class="tm ${t.startTime?'':'no'}">${esc(t.startTime||'--:--')}</div><div class="pl"><i class="pdot"></i>${esc(t.from)}</div></div><div class="mid">${SV(MI.bike)}</div><div><div class="tm ${t.endTime?'':'no'}">${esc(t.endTime||'--:--')}</div><div class="pl">${esc(t.to)}<i class="pdot b"></i></div></div></div>
+      <div class="sub2">${esc(dl)}</div>${!t.startTime||!t.endTime?'<p class="hint">Add the start and arrival times in Edit trip.</p>':''}</div>
+    <div class="mc2 f3"><div><b>${c.mins?esc(hmFmt(c.mins)):'—'}</b><small>Ride time</small></div><div><b>${c.km?kmS(c.km):'—'}<em> km</em></b><small>Distance</small></div><div><b>${c.speed?Math.round(c.speed):'—'}<em> km/h</em></b><small>Average</small></div></div>
+    ${t.notes?`<div class="mc2"><h4>${SV(MI.list)}Notes</h4><p class="nt">${esc(t.notes)}</p></div>`:''}`;
+  const route=`<div class="rmap"><div class="mapw" id="tdMap"></div></div>
+    <div class="mc2"><h4>${SV(MI.road)}${t.track?'GPS track':'Smooth line between the towns'}</h4><div class="chs2">${t.track&&N(t.gpxKm)?chip(MI.pin,fx(N(t.gpxKm))+' km recorded'):chip(MI.pin,'Add a GPX file for the real road')}</div>
+    <label class="mrow">${SV(MI.flag)}<span class="lb">${t.track?'Replace GPS route':'Attach GPS route (.gpx)'}</span>${CHV}<input type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" id="tGpx" hidden></label></div>`;
+  const costs=`<div class="mc2"><h4>${SV(ICO.fuel)}Petrol burnt<span class="tag b">${c.avg?fx(c.avg)+' km/l':'estimate'}</span></h4><div class="big2">${c.burnt?'≈ '+fx(c.burnt)+' L':'—'}<small>${c.burntCost?' · ≈ '+inr(c.burntCost):''}</small></div><div class="chs2">${c.price?chip(MI.list,inr2(c.price)+' a litre'):''}</div></div>
+    ${c.fills.map(f=>`<button type="button" class="mc2" data-fill="${esc(f.id)}"><h4>${SV(ICO.fuel)}${esc(f.place||'Fuel')}<span class="tag">${esc(fmtDs(f.date))}</span></h4><div class="chs2">${N(f.litres)?chip(MI.list,fx(N(f.litres),2)+' L'):''}${N(f.amount)?chip(ICN.cash,inr(N(f.amount))):''}${f.full?chip(MI.check,'Full tank'):''}</div></button>`).join('')}
+    <div class="mc2"><h4>${SV(ICN.cash)}Tolls, food, parking</h4><div class="big2">${c.other?inr(c.other):'—'}</div></div>
+    <div class="mc2 tot"><span>Ride cost, about</span><b>${inr(c.burntCost+c.other)}</b></div>`;
+  open(`<div class="th">${ph?`<img src="${esc(ph)}" alt="">`:staticMap(t)}
+    <button type="button" class="hbtn l" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+    <label class="hbtn r" title="${t.photo?'Change photo':'Add a photo'}">${SV(CAM,2)}<input type="file" accept="image/*" id="tPhoto" hidden></label>
+    <div class="in"><h1>${esc(t.to)}</h1><div class="dt">${esc(fmtDs(c.s))}${c.e!==c.s?ARRc+esc(fmtDs(c.e)):''}</div><div class="ps">${chip(MI.bike,c.km?kmS(c.km)+' km':'— km')}${chip(MI.clock,c.mins?hmFmt(c.mins):'--')}${t.photo?'':`<span class="add">${SV(CAM,2)}Add photo</span>`}</div></div></div>
+   <div class="tdm"><div class="t3" role="group" aria-label="Sections">${[['ride','Ride'],['route','Route'],['costs','Costs']].map(([k,l])=>`<button type="button" data-tp="${k}" aria-pressed="${k===tab}">${l}</button>`).join('')}</div>
+    <div class="tp" data-p="ride" ${tab==='ride'?'':'hidden'}>${ride}</div>
+    <div class="tp" data-p="route" ${tab==='route'?'':'hidden'}>${route}</div>
+    <div class="tp" data-p="costs" ${tab==='costs'?'':'hidden'}>${costs}</div>
+    <div class="tda"><button type="button" class="btn" id="tCopy">Copy summary</button><button type="button" class="btn" id="tEdit">Edit trip</button></div></div>`,null,true);
+  dlg.classList.add('tm');
+  const mapOn=()=>{const host=$('#tdMap');if(!TV.m&&host&&mapReady(host))requestAnimationFrame(()=>{TV.m=mkMap(host,{label:'Route of this ride',pad:2,minW:60,note:'',pts:()=>geoPts(tripGeo(t)),overlay:(s,vb)=>routeLayer([t],t,s,vb,{})})})};
+  form.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{TV.tab=b.dataset.tp;form.querySelectorAll('[data-tp]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));form.querySelectorAll('.tp').forEach(x=>x.hidden=x.dataset.p!==TV.tab);if(TV.tab==='route')mapOn()});
+  form.querySelectorAll('[data-fill]').forEach(b=>b.onclick=()=>{const x=S.bike.find(r=>r.id===b.dataset.fill);if(x)bikeSheet(x)});
+  const ad=form.querySelector('.th .add');if(ad)ad.onclick=()=>$('#tPhoto').click();
+  $('#tEdit').onclick=()=>tripSheet(t);
+  $('#tCopy').onclick=async()=>{try{await navigator.clipboard.writeText(sum);toast('Trip summary copied')}catch(e){toast('Copy was blocked')}};
+  $('#tGpx').onchange=e=>{const f=e.target.files[0];if(f)gpxFile(t,f)};
+  $('#tPhoto').onchange=e=>{const f=e.target.files[0];if(f)photoFile(t,f)};
+  if(tab==='route')mapOn();
+  if(S.view==='trips')renderTrips();
+}
+dlg.addEventListener('close',()=>dlg.classList.remove('tm'));
+phLoadAll();
 const route=()=>{setView(location.hash.slice(1)||'home')};
 addEventListener('hashchange',route);
 loadMap();route();boot();
