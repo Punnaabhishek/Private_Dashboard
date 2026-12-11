@@ -879,6 +879,13 @@ dialog.tm{background:#121214}
 .th .ps svg{width:17px;height:17px;color:#38a8ff}
 .th .ps .add{cursor:pointer;background:#2f7bffcc}.th .ps .add svg{color:#fff}
 .tdm{padding:16px 16px 28px}
+.mini{position:absolute;top:calc(60px + env(safe-area-inset-top,0px));right:16px;width:92px;height:92px;border-radius:18px;overflow:hidden;border:2px solid #ffffffd0;background:var(--sea);box-shadow:0 8px 24px #0009;padding:0;cursor:pointer;z-index:2;display:block}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.mtc .mini{top:14px;right:14px;width:84px;height:84px;cursor:inherit}
+.rcard{position:relative;display:block;width:100%;height:170px;border-radius:20px;overflow:hidden;border:0;padding:0;background:var(--sea);margin:14px 0 0;cursor:pointer;color:#fff;text-align:left}
+.rcard svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.rcard>span{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:9px;background:#0c0c0ecc}
+.rcard>span svg{width:15px;height:15px;color:#38a8ff}
 .t3{display:flex;gap:8px;margin-bottom:6px}
 .t3 button{border:0;border-radius:999px;padding:10px 18px;font:500 16.5px "Inter",sans-serif;background:#1f1f22;color:#d8d8dc;cursor:pointer}
 .t3 button[aria-pressed=true]{background:#38383d;color:#fff}
@@ -2069,7 +2076,7 @@ function mTrips(){
   let h='';
   if(!n)h=`<button type="button" class="mtc empty" data-qa="trip"><div class="in"><h3>First ride</h3><div class="dt">Add a trip and it shows here with its route</div></div></button>`;
   else h=all.map((t,i)=>{const c=tripCalc(t);
-    return `<button type="button" class="mtc" data-trip="${esc(t.id)}">${t.photo?`<img src="${esc(phSrc(t.photo))}" alt="" loading="lazy">`:staticMap(t)}<div class="in"><div class="fr">From ${esc(t.from)}</div><h3>${esc(t.to)}</h3><div class="dt">${esc(fmtDs(c.s))}${c.e!==c.s?ARRc+esc(fmtDs(c.e)):''}${t.startTime?' · '+esc(t.startTime):''}</div><div class="ps"><span>${SV(MI.bike)}${c.km?kmS(c.km)+' km':'— km'}</span><span>${SV(MI.clock)}${c.mins?hmFmt(c.mins):'--'}</span></div></div></button><div class="pg"><b>${pad2(i+1)}</b> / ${pad2(n)}</div>`}).join('');
+    return `<button type="button" class="mtc" data-trip="${esc(t.id)}">${t.photo&&phSrc(t.photo)?`<img src="${esc(phSrc(t.photo))}" alt="" loading="lazy"><span class="mini">${staticMap(t)}</span>`:staticMap(t)}<div class="in"><div class="fr">From ${esc(t.from)}</div><h3>${esc(t.to)}</h3><div class="dt">${esc(fmtDs(c.s))}${c.e!==c.s?ARRc+esc(fmtDs(c.e)):''}${t.startTime?' · '+esc(t.startTime):''}</div><div class="ps"><span>${SV(MI.bike)}${c.km?kmS(c.km)+' km':'— km'}</span><span>${SV(MI.clock)}${c.mins?hmFmt(c.mins):'--'}</span></div></div></button><div class="pg"><b>${pad2(i+1)}</b> / ${pad2(n)}</div>`}).join('');
   h+=`<h2 class="msec">Travel log</h2>`;
   $('#mTrips').innerHTML=h;
   const list=S.jy?all.filter(t=>t.start.startsWith(S.jy)):all,towns=new Set(),states=new Set();
@@ -2114,7 +2121,7 @@ function tripViewM(t){
   const d0=pd(c.s),dl=d0.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const sum=`${t.from} → ${t.to}\n${fmtD(c.s)}${c.e!==c.s?' to '+fmtD(c.e):''}${t.startTime?'\n'+t.startTime+(t.endTime?' → '+t.endTime:''):''}\n${kmS(c.km)} km${c.mins?' · '+hmFmt(c.mins):''}${c.burnt?' · ≈ '+fx(c.burnt)+' L petrol':''}\n${p.name||'My bike'}`;
   const chip=(ic,x)=>`<span>${SV(ic)}${esc(x)}</span>`;
-  const ride=`<div class="tsh"><h3>${esc(t.from)}<span class="dotarr">${ARR}</span>${esc(t.to)}</h3><span class="cp">${esc(fmtDs(c.s))}</span></div>
+  const ride=(ph?`<button type="button" class="rcard" data-tp-go="route" aria-label="Open the route">${staticMap(t)}<span>${SV(MI.road)}${esc(t.from)} → ${esc(t.to)} · ${c.km?kmS(c.km)+' km':''}</span></button>`:'')+`<div class="tsh"><h3>${esc(t.from)}<span class="dotarr">${ARR}</span>${esc(t.to)}</h3><span class="cp">${esc(fmtDs(c.s))}</span></div>
     <div class="mc2"><h4>${SV(MI.bike)}${esc(p.name||'My bike')}<span class="tag">${esc(kind)}</span></h4><div class="chs2">${reg?chip(MI.list,reg):''}${N(t.startOdo)||N(t.endOdo)?chip(ICN.odo,`${N(t.startOdo)?kmS(N(t.startOdo)):'—'} → ${N(t.endOdo)?kmS(N(t.endOdo)):'—'} km`):''}</div></div>
     <div class="mc2"><div class="tt"><div><div class="tm ${t.startTime?'':'no'}">${esc(t.startTime||'--:--')}</div><div class="pl"><i class="pdot"></i>${esc(t.from)}</div></div><div class="mid">${SV(MI.bike)}</div><div><div class="tm ${t.endTime?'':'no'}">${esc(t.endTime||'--:--')}</div><div class="pl">${esc(t.to)}<i class="pdot b"></i></div></div></div>
       <div class="sub2">${esc(dl)}</div>${!t.startTime||!t.endTime?'<p class="hint">Add the start and arrival times in Edit trip.</p>':''}</div>
@@ -2127,7 +2134,7 @@ function tripViewM(t){
     ${c.fills.map(f=>`<button type="button" class="mc2" data-fill="${esc(f.id)}"><h4>${SV(ICO.fuel)}${esc(f.place||'Fuel')}<span class="tag">${esc(fmtDs(f.date))}</span></h4><div class="chs2">${N(f.litres)?chip(MI.list,fx(N(f.litres),2)+' L'):''}${N(f.amount)?chip(ICN.cash,inr(N(f.amount))):''}${f.full?chip(MI.check,'Full tank'):''}</div></button>`).join('')}
     <div class="mc2"><h4>${SV(ICN.cash)}Tolls, food, parking</h4><div class="big2">${c.other?inr(c.other):'—'}</div></div>
     <div class="mc2 tot"><span>Ride cost, about</span><b>${inr(c.burntCost+c.other)}</b></div>`;
-  open(`<div class="th">${ph?`<img src="${esc(ph)}" alt="">`:staticMap(t)}
+  open(`<div class="th">${ph?`<img src="${esc(ph)}" alt=""><button type="button" class="mini" data-tp-go="route" aria-label="Show the route">${staticMap(t)}</button>`:staticMap(t)}
     <button type="button" class="hbtn l" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
     <label class="hbtn r" title="${t.photo?'Change photo':'Add a photo'}">${SV(CAM,2)}<input type="file" accept="image/*" id="tPhoto" hidden></label>
     <div class="in"><h1>${esc(t.to)}</h1><div class="dt">${esc(fmtDs(c.s))}${c.e!==c.s?ARRc+esc(fmtDs(c.e)):''}</div><div class="ps">${chip(MI.bike,c.km?kmS(c.km)+' km':'— km')}${chip(MI.clock,c.mins?hmFmt(c.mins):'--')}${t.photo?'':`<span class="add">${SV(CAM,2)}Add photo</span>`}</div></div></div>
@@ -2139,6 +2146,7 @@ function tripViewM(t){
   dlg.classList.add('tm');
   const mapOn=()=>{const host=$('#tdMap');if(!TV.m&&host&&mapReady(host))requestAnimationFrame(()=>{TV.m=mkMap(host,{label:'Route of this ride',pad:2,minW:60,note:'',pts:()=>geoPts(tripGeo(t)),overlay:(s,vb)=>routeLayer([t],t,s,vb,{})})})};
   form.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{TV.tab=b.dataset.tp;form.querySelectorAll('[data-tp]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));form.querySelectorAll('.tp').forEach(x=>x.hidden=x.dataset.p!==TV.tab);if(TV.tab==='route')mapOn()});
+  form.querySelectorAll('[data-tp-go]').forEach(b=>b.onclick=()=>{const x=form.querySelector(`[data-tp="${b.dataset.tpGo}"]`);if(x)x.click();try{form.querySelector('.t3').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}});
   form.querySelectorAll('[data-fill]').forEach(b=>b.onclick=()=>{const x=S.bike.find(r=>r.id===b.dataset.fill);if(x)bikeSheet(x)});
   const ad=form.querySelector('.th .add');if(ad)ad.onclick=()=>$('#tPhoto').click();
   $('#tEdit').onclick=()=>tripSheet(t);
