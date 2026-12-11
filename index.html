@@ -839,7 +839,7 @@ div.mc{cursor:default}
 .acc .big small{font-size:16px;color:var(--mute);font-weight:500}
 .abar{height:14px;border-radius:3px;background:#2b2b30;overflow:hidden}
 .abar i{display:block;height:100%}
-.abar.g i{background:#c9b264}.abar.r i{background:#e8344a}.abar.b i{background:#2457b8}
+.abar.g i{background:#3fbf78}.abar.r i{background:#e8344a}.abar.b i{background:#2457b8}
 .acc .ft{display:block;color:var(--mute);font-size:13px;margin-top:10px}
 #mInv+.vstats{margin-top:4px}
 /* tab bar, like the reference: icons only, glowing active */
@@ -929,6 +929,59 @@ button.mc2{cursor:pointer}
 .arc svg{width:9px;height:9px}
 .tc .mini{top:14px;right:14px;width:80px;height:80px;cursor:inherit}
 @media(min-width:601px){dialog.wide.tm{width:min(720px,calc(100vw - 24px))}.th{height:380px}.tdm{padding:18px 24px 28px}.rcard{height:220px}.rmap{height:420px}}
+/* polish pass */
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}@media(min-width:1100px){.kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.kpis>:last-child:nth-child(odd){grid-column:auto}}
+
+.okl{display:flex;align-items:center;gap:10px;color:var(--mute)}.okl i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0e2a19;color:#5fe39a;font-style:normal;font-size:14px;flex:none}.okl b{color:#5fe39a;font-weight:600}
+
+.empty-fig .ef{display:flex;flex-direction:column;align-items:center;gap:6px}.empty-fig .ef b{font:700 52px/1 "Inter Tight",sans-serif;color:var(--ink);letter-spacing:-.02em}.empty-fig .ef b small{font-size:18px;color:var(--mute);font-weight:500}.empty-fig .ef span{color:var(--ink);font-size:14.5px}.empty-fig .ef em{font-style:normal;font-size:13px;max-width:340px}
+
+.liv{display:none!important}
+.nil{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
+.banner.sm{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;font-size:13.5px;border-radius:999px;width:fit-content;max-width:100%}
+.banner.sm[hidden]{display:none}
+.banner.sm .bd{width:8px;height:8px;border-radius:50%;background:#f5b041;flex:none;box-shadow:0 0 0 3px #f5b04122}
+.banner.sm span{min-width:0;line-height:1.35}
+.banner.sm .bnb{border:0;background:#26262b;color:var(--ink);font:600 13px/1 inherit;padding:8px 12px;border-radius:999px;cursor:pointer;flex:none}
+.banner.sm .bx{border:0;background:none;color:var(--mute);font-size:20px;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;flex:none}
+.banner.sm .bx:hover,.banner.sm .bnb:hover{background:#303036;color:var(--ink)}
+.card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cards .card{display:flex;flex-direction:column}.cards .card .badges{margin-top:auto;padding-top:12px}
+.acc .tier.g{color:#5fd38d}
+.empty-fig{min-height:0!important;padding:28px 20px!important}
+.tt.nt{margin-top:6px}
+.tt .mid{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.tt .mid .ln{display:block;width:clamp(16px,6vw,48px);border-top:2px dashed #3a3a41}
+.tt.nt .pl{font:600 22px/1.2 "Inter Tight",sans-serif;color:var(--ink)}
+.addt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:12px;border-radius:14px;border:1px dashed #3a3a41;background:none;color:#8fbaff;font:600 14.5px/1 inherit;cursor:pointer}
+.addt svg{width:17px;height:17px}
+.addt:hover{background:#ffffff08;border-color:#4a6fae}
+.mhero{position:relative;display:block;width:100%;height:330px;border:0;padding:0;border-radius:26px;overflow:hidden;background:#111;color:#fff;text-align:left;cursor:pointer;margin:4px 0 12px;font:inherit}
+.mhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 62%}
+.mhero .sd{position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#000c 72%,#000 100%),linear-gradient(90deg,#0009,#0000 60%)}
+.mhero .tx{position:absolute;left:20px;top:18px;display:flex;flex-direction:column;gap:2px}
+.mhero .mk{font:600 12px/1 "Inter",sans-serif;letter-spacing:.32em;color:#ffffffb0}
+.mhero .tx b{font:800 34px/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.mhero .plt{margin-top:8px;width:fit-content;font:700 12.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:#fff;color:#111;padding:6px 9px;border-radius:7px;border-left:6px solid #1d4f9e}
+.mhero .s3{position:absolute;left:0;right:0;bottom:16px;display:grid;grid-template-columns:repeat(3,1fr);padding:0 20px}
+.mhero .s3>span{display:flex;flex-direction:column;gap:3px}
+.mhero .s3>span+span{border-left:1px solid #ffffff26;padding-left:14px}
+.mhero .s3 b{font:700 24px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.mhero .s3 small{font-size:12px;color:#ffffffa6}
+.mhero .fb{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff14}
+.mhero .fb i{display:block;height:100%;background:linear-gradient(90deg,#2f7bff,#6fb0ff)}.mhero .fb i.lo{background:#ff5a4f}
+.mrange{display:flex;align-items:center;gap:8px;margin:0 4px 12px;color:var(--mute);font-size:14px}
+.mrange svg{width:17px;height:17px;color:#38a8ff}.mrange b{color:var(--ink)}
+.mlast{display:flex;align-items:center;gap:14px;width:100%;padding:10px 14px 10px 10px;margin-bottom:12px;border-radius:20px;border:0;background:#1c1c1f;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.mlast .mp{width:84px;height:64px;border-radius:14px;overflow:hidden;flex:none;background:#151517}
+.mlast .mp svg{width:100%;height:100%;display:block}
+.mlast .tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.mlast .tx small{color:var(--mute);font-size:12.5px}
+.mlast .tx b{font:600 17px/1.2 "Inter Tight",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlast .tx span{color:#8fbaff;font-size:13.5px}
+.mlast>svg{width:18px;height:18px;color:var(--mute);flex:none}
+.hl.sm{padding:12px 16px}.hl.sm p{margin:0;font-size:14.5px}.hl.sm b{color:#5fe39a}
+@media(max-width:600px){.banner.sm{border-radius:16px;width:100%;font-size:13px}#loc{appearance:none;-webkit-appearance:none;background:#1c1c1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px;border-radius:999px;padding-right:40px}}
 </style>
 </head>
 <body>
@@ -1050,7 +1103,7 @@ button.mc2{cursor:pointer}
       <div id="jPlaces"></div><div id="jPlaces2"></div>
       <section class="pn"><div class="pn-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg><h3>Ride log</h3></div><div class="sg" id="jStats"></div><div id="jRows"></div></section>
     </div>
-    <div class="loghead"><h2>Your rides</h2><button class="btn" type="button" id="jAdd"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add a trip</button></div>
+    <div class="loghead"><h2>All rides</h2><button class="btn" type="button" id="jAdd"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add a trip</button></div>
     <div id="jList"></div>
   </main>
   <footer class="foot"><span class="status" id="status"><i></i><span>Connecting</span></span><span id="footNote">Private to your account.</span></footer>
@@ -1122,7 +1175,7 @@ function setStatus(){
   const el=$('#status'),t=el.querySelector('span');el.className='status '+(S.mode==='cloud'?'on':S.mode==='local'?'off':'');
   t.textContent=S.mode==='cloud'?'Synced':S.mode==='local'?'This device only':'Connecting';
   const b=$('#banner');
-  if(S.mode==='local'){b.hidden=false;b.textContent='Cloud storage isn’t available in this view, so entries are kept in this browser only. Open the page signed in to sync across devices.';$('#footNote').textContent='Saved in this browser.'}
+  if(S.mode==='local'){let dis=0;try{dis=localStorage.getItem('gv-bn')==='1'}catch(e){}b.hidden=dis;b.className='banner sm';b.innerHTML='<i class="bd"></i><span>Saved on this device only. Back it up now and then.</span><button type="button" class="bnb" data-m="set">Back up</button><button type="button" class="bx" aria-label="Hide this note">×</button>';b.querySelector('.bx').onclick=()=>{b.hidden=true;try{localStorage.setItem('gv-bn','1')}catch(e){}};$('#footNote').textContent='Saved in this browser.'}
   else if(S.mode==='slow'){b.hidden=false;b.textContent='Still reaching your saved data. Entries will appear as soon as it answers.'}
   else{b.hidden=true;$('#footNote').textContent='Private to your account. Only you can see these entries.'}
 }
@@ -1240,7 +1293,7 @@ function renderBike(){
   }
   const o=String(Math.round(st.cur)).padStart(6,'0');
   $('#odo').innerHTML=o.split('').map(c=>`<b>${c}</b>`).join('')+'<b class="u">km</b>';
-  $('#lastK').innerHTML=st.last?`${fx(st.last)}<small>km/l</small>`:'—';
+  $('#lastK').innerHTML=st.last?`${fx(st.last)}<small>km/l</small>`:st.lastFuel&&N(st.lastFuel.litres)?`${fx(N(st.lastFuel.litres),1)}<small>L · ${esc(fmtDs(st.lastFuel.date))}</small>`:'<span class="nil">No fills yet</span>';
   $('#monKm').innerHTML=st.monKm?`${Math.round(st.monKm).toLocaleString('en-IN')}<small>km</small>`:'—';
   const cells=$('#cells');
   if(st.tankEst!=null){
@@ -1254,7 +1307,7 @@ function renderBike(){
     bar.className='svc'+(sv.left<=300?' due':'');bar.firstElementChild.style.width=(used*100).toFixed(1)+'%';
     $('#svcKm').innerHTML=sv.left>=0?`${Math.round(sv.left).toLocaleString('en-IN')}<small>km to go</small>`:`${Math.round(-sv.left).toLocaleString('en-IN')}<small>km overdue</small>`;
     $('#svcNote').textContent=`Due at ${Math.round(sv.due).toLocaleString('en-IN')} km. Last done ${fmtD(sv.date)}.`;
-  }else{bar.className='svc';bar.firstElementChild.style.width='0';$('#svcKm').textContent='—';$('#svcNote').textContent='Log a service to start the countdown.'}
+  }else{bar.className='svc';bar.firstElementChild.style.width='0';$('#svcKm').innerHTML='<span class="nil">Not logged yet</span>';$('#svcNote').textContent='Log a service to start the countdown.'}
 
   const per=st.dist?st.total/st.dist:0,fpk=st.dist?st.fuel/st.dist:0;
   const K=[
@@ -1294,7 +1347,7 @@ function renderBike(){
 let milData=[];
 function drawMil(){
   const fig=$('#milFig');const d=milData;
-  if(d.length<2){const tc=bikeStats().tc;fig.innerHTML=`<div class="empty-fig">${tc&&!d.length?`Bike computer: ${fx(kmpl(tc))} km/l over ${fx(N(tc.dist))} km (${esc(tc.which||'trip')}). Your next two full-tank fills with odometer readings will plot here.`:d.length?'One more full-tank fill and the trend line appears.':'Fill to full twice, logging the odometer each time, and each fill’s km/l is plotted here.'}</div>`;return}
+  if(d.length<2){const tc=bikeStats().tc;fig.innerHTML=`<div class="empty-fig">${tc&&!d.length?`<div class="ef"><b>${fx(kmpl(tc))}<small> km/l</small></b><span>Bike computer, ${esc(tc.which||'trip')}, over ${fx(N(tc.dist))} km</span><em>Your next two full-tank fills with odometer readings will draw the trend here.</em></div>`:d.length?'One more full-tank fill and the trend line appears.':'Fill to full twice, logging the odometer each time, and each fill’s km/l is plotted here.'}</div>`;return}
   const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
   const m={l:34,r:16,t:22,b:26},w=W-m.l-m.r,h=H-m.t-m.b;
   const ks=d.map(p=>p.k);let lo=Math.floor(Math.min(...ks)/5)*5-5,hi=Math.ceil(Math.max(...ks)/5)*5+5;lo=Math.max(0,lo);
@@ -1319,7 +1372,7 @@ function renderInv(){
   const val=it.reduce((s,i)=>s+N(i.price),0);
   const soon=it.filter(i=>i.warranty&&daysTo(i.warranty)>=0&&daysTo(i.warranty)<=60).length;
   const active=it.filter(i=>i.warranty&&daysTo(i.warranty)>=0).length;
-  const bat=it.filter(i=>i.battery).length;
+  const bat=it.filter(i=>i.battery||i.battChanged).length;
   $('#vstats').innerHTML=[['Items',it.length,`${new Set(it.map(i=>i.location).filter(Boolean)).size} places`],['Value recorded',inr(val),'What you paid'],['Under warranty',active,soon?soon+' ending within 60 days':'None ending soon'],['Battery items',bat,'Cell types kept on file']].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${esc(k[1])}</div><div class="s">${esc(k[2])}</div></div>`).join('');
   const byCat={};it.forEach(i=>{byCat[i.cat||'Other']=(byCat[i.cat||'Other']||0)+N(i.price)});
   const cs=CATS.filter(c=>byCat[c]>0);
@@ -1339,7 +1392,7 @@ function renderInv(){
   if(!it.length){cards.innerHTML=`<div class="quick"><h3>Add the first thing you own</h3><p>Pick a starting point. Each one opens a form with the category filled in, so you only add the model number and where it lives.</p><div class="chips">${QUICK.map((x,i)=>`<button class="chip" data-quick="${i}">${esc(x[0])}</button>`).join('')}</div></div>`;return}
   if(!list.length){cards.innerHTML='<div class="quick"><p>Nothing matches. Try a different word or clear the filters.</p></div>';return}
   cards.innerHTML=`<div class="cards">${list.map(i=>{const w=warr(i),b=batt(i);const kv=[['Model',i.model,1],['Serial',i.serial,1],['Kept in',i.location,0]].filter(x=>x[1]);
-    return `<button class="card" data-item="${esc(i.id)}"><div class="ch"><div class="glyph">${glyph(i.cat||'Other')}</div><div><h3>${esc(i.name)}</h3><div class="c">${esc([i.brand,i.cat].filter(Boolean).join(', '))}</div></div></div>${kv.length?`<dl class="kv">${kv.map(x=>`<dt>${x[0]}</dt><dd class="${x[2]?'mono':''}">${esc(x[1])}</dd>`).join('')}</dl>`:''}<div class="badges">${w?`<span class="badge ${w[0]}">${esc(w[1])}</span>`:''}${b?`<span class="badge ${b[0]}">${esc(b[1])}</span>`:''}${N(i.price)?`<span class="badge">${inr(N(i.price))}</span>`:''}</div></button>`}).join('')}</div>`;
+    return `<button class="card" data-item="${esc(i.id)}"><div class="ch"><div class="glyph">${glyph(i.cat||'Other')}</div><div><h3 title="${esc(i.name)}">${esc(shortN(i.name))}</h3><div class="c">${esc([brandOf(i),i.cat].filter(Boolean).join(' · '))}</div></div></div>${kv.length?`<dl class="kv">${kv.map(x=>`<dt>${x[0]}</dt><dd class="${x[2]?'mono':''}">${esc(x[1])}</dd>`).join('')}</dl>`:''}<div class="badges">${w?`<span class="badge ${w[0]}">${esc(w[1])}</span>`:''}${b?`<span class="badge ${b[0]}">${esc(b[1])}</span>`:''}${N(i.price)?`<span class="badge">${inr(N(i.price))}</span>`:''}</div></button>`}).join('')}</div>`;
 }
 
 /* sheets */
@@ -1552,11 +1605,11 @@ function renderHome(){
   // alerts
   const al=alerts(st),ack=getAck(),vis=al.filter(a=>!ack[a.id]);
   const shown=S.alAll?vis:vis.slice(0,4);
-  $('#alList').innerHTML=vis.length?shown.map(a=>`<div class="alr ${a.s}"><h4>${esc(a.t)}<span class="sev">${a.s==='crit'?'Critical':a.s==='warn'?'Warning':'Note'}</span></h4><p>${esc(a.d)}</p><div class="acts"><button type="button" class="rb ok" data-ack="${esc(a.id)}" aria-label="Mark as done">${svgI('check')}</button><button type="button" class="rb" data-go="${esc(a.go)}" aria-label="Open">${svgI('eye')}</button></div></div>`).join(''):`<div class="empty-s">${al.length?`All clear. ${al.length} item${al.length===1?'':'s'} marked as done. <button type="button" class="lnk" data-unack="1">Show again</button>`:'Nothing needs attention.'}</div>`;
+  $('#alList').innerHTML=vis.length?shown.map(a=>`<div class="alr ${a.s}"><h4>${esc(a.t)}<span class="sev">${a.s==='crit'?'Critical':a.s==='warn'?'Warning':'Note'}</span></h4><p>${esc(a.d)}</p><div class="acts"><button type="button" class="rb ok" data-ack="${esc(a.id)}" aria-label="Mark as done">${svgI('check')}</button><button type="button" class="rb" data-go="${esc(a.go)}" aria-label="Open">${svgI('eye')}</button></div></div>`).join(''):`<div class="empty-s">${al.length?`All clear. ${al.length} item${al.length===1?'':'s'} marked as done. <button type="button" class="lnk" data-unack="1">Show again</button>`:'<span class="okl"><i>✓</i><b>All clear</b> Service, fuel, insurance and warranties are fine.</span>'}</div>`;
   const more=$('#alMore');more.hidden=vis.length<=4;more.textContent=S.alAll?'Show fewer':`See all ${vis.length}`;
   // spend
   const n=S.cp||12,ms=Array.from({length:n},(_,i)=>monthOf(shiftM(cur,i-n+1)));
-  if(!S.csel||!ms.find(m=>m.k===S.csel))S.csel=cur;
+  if(S.csel&&!ms.find(m=>m.k===S.csel))S.csel=null;
   HS.ms=ms;const tot=ms.reduce((a,m)=>a+m.t,0);
   $('#spT').textContent=tot?`${inr(tot)} in ${n} months`:'Spend trend';
   $('#spTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cp===n)));
@@ -1577,10 +1630,11 @@ function renderHome(){
   // countdowns
   const cd=[],sv=st.svcInfo;
   if(sv){const span=Math.max(1,sv.due-sv.from),used=Math.min(1,Math.max(0,(st.cur-sv.from)/span));cd.push({c:sv.left<0?'crit':sv.left<=300?'warn':'',h:'Next service',r:sv.left<0?'Overdue':'at '+kmS(sv.due)+' km',v:kmS(Math.abs(sv.left)),u:sv.left<0?'km over':'km to go',f:used,p:`${kmS(Math.max(0,st.cur-sv.from))} of ${kmS(span)} km since ${fmtDs(sv.date)}`})}
+  else cd.unshift({c:'',h:'Next service',r:N(S.prof.interval)?'every '+kmS(N(S.prof.interval))+' km':'',v:'<span class="nil" style="font-size:20px;color:var(--ink)">Log your first</span>',u:'',f:0,p:'The countdown starts from your first service.'});
   const li=lastIns();if(li){const due=addY(li.date),dl=daysTo(due);cd.push({c:dl<0?'crit':dl<=30?'warn':'gold',h:'Insurance',r:'renews '+fmtDs(due),v:Math.abs(dl),u:dl<0?'days late':'days',f:Math.min(1,Math.max(0,1-dl/365)),p:`Paid ${fmtD(li.date)}${N(li.amount)?', '+inr(N(li.amount)):''}`})}
   if(st.cur){const nx=Math.ceil((st.cur+1)/5000)*5000;cd.push({c:'',h:'Odometer milestone',r:kmS(nx)+' km',v:kmS(nx-st.cur),u:'km to go',f:(st.cur%5000)/5000,p:`${kmS(st.cur)} km on the clock`})}
   const wi=S.items.filter(i=>i.warranty&&daysTo(i.warranty)>=0).sort((a,b)=>a.warranty.localeCompare(b.warranty))[0];
-  if(wi){const dl=daysTo(wi.warranty),span=wi.bought?Math.max(1,(pd(wi.warranty)-pd(wi.bought))/864e5):365;cd.push({c:dl<=30?'warn':'',h:'Warranty',r:esc(wi.name),v:dl,u:'days',f:Math.min(1,Math.max(0,1-dl/span)),p:`Until ${fmtD(wi.warranty)}`})}
+  if(wi){const dl=daysTo(wi.warranty),span=wi.bought?Math.max(1,(pd(wi.warranty)-pd(wi.bought))/864e5):365;cd.push({c:dl<=30?'warn':'',h:'Warranty',r:esc(shortN(wi.name)),v:dl,u:'days',f:Math.min(1,Math.max(0,1-dl/span)),p:`Until ${fmtD(wi.warranty)}`})}
   $('#cdown').innerHTML=cd.length?cd.map(x=>`<div class="cdi ${x.c}"><div class="h"><span>${esc(x.h)}</span><span>${x.r}</span></div><div class="v">${x.v}<small>${esc(x.u)}</small></div><div class="bar2"><i style="width:${(x.f*100).toFixed(1)}%"></i></div><p>${esc(x.p)}</p></div>`).join(''):'<div class="empty-s">Log a service, your insurance payment or an item with a warranty, and the countdowns show here.</div>';
   // recent
   const plate=fmtReg(p.reg);
@@ -1599,9 +1653,9 @@ function drawCyl(){
   let g=`<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#1a4bb0"/><stop offset=".45" stop-color="#3b84ff"/><stop offset="1" stop-color="#1a43a0"/></linearGradient><linearGradient id="ct" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff" stop-opacity=".05"/><stop offset=".5" stop-color="#2f7bff" stop-opacity=".16"/><stop offset="1" stop-color="#2f7bff" stop-opacity=".05"/></linearGradient></defs>`;
   for(let i=0;i<=4;i++){const v=top*i/4,y=base-span*i/4;g+=`<text x="${m.l-10}" y="${(y+4).toFixed(1)}" text-anchor="end">${W<420&&i%2?'':cpt(v)}</text>`}
   const step=W<480&&n>6?2:1;
-  ms.forEach((x,i)=>{const cx=m.l+slot*(i+.5),x0=cx-bw/2,x1=cx+bw/2,on=x.k===S.csel;
-    const yt=m.t+ry;g+=`<path d="M${x0} ${yt}V${base}A${bw/2} ${ry} 0 0 0 ${x1} ${base}V${yt}" fill="url(#ct)"/><ellipse cx="${cx}" cy="${yt}" rx="${bw/2}" ry="${ry}" fill="#2f7bff10" stroke="#2f7bff30"/>`;
-    if(x.t>0){const vy=base-Math.max(2,span*x.t/top);g+=`<g opacity="${on?1:.5}"><path d="M${x0} ${vy}V${base}A${bw/2} ${ry} 0 0 0 ${x1} ${base}V${vy}" fill="url(#cg)"/><ellipse cx="${cx}" cy="${vy}" rx="${bw/2}" ry="${ry}" fill="${on?'#9cc3ff':'#5d9bff'}"/></g>`}
+  ms.forEach((x,i)=>{const cx=m.l+slot*(i+.5),x0=cx-bw/2,x1=cx+bw/2,on=x.k===S.csel,lit=on||!S.csel;
+    const yt=m.t+ry;g+=`<path d="M${x0} ${yt}V${base}A${bw/2} ${ry} 0 0 0 ${x1} ${base}V${yt}" fill="url(#ct)" opacity=".5"/><ellipse cx="${cx}" cy="${yt}" rx="${bw/2}" ry="${ry}" fill="#2f7bff08" stroke="#2f7bff22"/>`;
+    if(x.t>0){const vy=base-Math.max(2,span*x.t/top);g+=`<g opacity="${lit?1:.45}"><path d="M${x0} ${vy}V${base}A${bw/2} ${ry} 0 0 0 ${x1} ${base}V${vy}" fill="url(#cg)"/><ellipse cx="${cx}" cy="${vy}" rx="${bw/2}" ry="${ry}" fill="${on?'#9cc3ff':'#5d9bff'}"/></g>`}
     if(i%step===0||on)g+=`<text x="${cx}" y="${H-6}" text-anchor="middle" style="${on?'fill:var(--ink);font-weight:600':''}">${esc(mlabel(x.k,{month:'short'}).slice(0,3))}</text>`;
     g+=`<rect class="hit" data-ck="${x.k}" x="${cx-slot/2}" y="${m.t}" width="${slot}" height="${h}" fill="transparent"><title>${esc(mlabel(x.k))}: ${inr(x.t)}</title></rect>`});
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;
@@ -1612,7 +1666,7 @@ function drawCyl(){
 }
 function drawArea(){
   const box=$('#area');if(!box||$('#vHome').hidden)return;const d=HS.mil,W=box.clientWidth,H=box.clientHeight;if(!W)return;
-  if(d.length<2){const tc=BS().tc;box.innerHTML=`<div class="empty-fig">${tc&&!d.length?`Bike computer says ${fx(kmpl(tc))} km/l over ${fx(N(tc.dist))} km. Two full-tank fills with odometer readings will plot here.`:d.length?'One more full-tank fill and the trend appears.':'Fill to the brim twice, noting the odometer each time, and each fill’s km/l is plotted here.'}</div>`;return}
+  if(d.length<2){const tc=BS().tc;box.innerHTML=`<div class="empty-fig">${tc&&!d.length?`<div class="ef"><b>${fx(kmpl(tc))}<small> km/l</small></b><span>Bike computer, over ${fx(N(tc.dist))} km</span><em>Two full-tank fills with odometer readings will draw the trend here.</em></div>`:d.length?'One more full-tank fill and the trend appears.':'Fill to the brim twice, noting the odometer each time, and each fill’s km/l is plotted here.'}</div>`;return}
   const m={l:34,r:12,t:16,b:26},w=W-m.l-m.r,h=H-m.t-m.b,ks=d.map(p=>p.k);
   const lo=Math.max(0,Math.floor((Math.min(...ks)-4)/5)*5),hi=Math.ceil((Math.max(...ks)+3)/5)*5;
   const X=i=>m.l+i/(d.length-1)*w,Y=v=>m.t+h-(v-lo)/(hi-lo)*h;
@@ -1649,6 +1703,8 @@ function placeFx(){
 const fxRO=new ResizeObserver(placeFx);fxRO.observe($('#stMedia'));
 {let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
  $('#dust').innerHTML=Array.from({length:26},()=>`<i style="left:${(20+r()*65).toFixed(1)}%;top:${(25+r()*70).toFixed(1)}%;--s:${(1+r()*2.2).toFixed(1)}px;--o:${(.12+r()*.35).toFixed(2)};--d:${(7+r()*9).toFixed(1)}s;--w:${(-r()*12).toFixed(1)}s;--dx:${(r()*60-30).toFixed(0)}px"></i>`).join('')}
+const shortN=s=>{let t=String(s||'').trim();const f=t;t=t.split(/\s[-–|]\s|,\s/)[0];if(t.length>26)t=t.replace(/\s*\([^)]*\)/g,'').trim();if(t.length>28){const w=t.split(/\s+/);t='';for(const x of w){if((t+' '+x).trim().length>24&&t)break;t=(t+' '+x).trim()}}return t||f};
+const brandOf=i=>i.brand&&!String(i.name||'').toLowerCase().includes(String(i.brand).toLowerCase())?i.brand:'';
 const fmtReg=r=>{const t=String(r||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const m=t.match(/^([A-Z]{2})(\d{1,2})([A-Z]{0,3})(\d{1,4})$/);return m?[m[1],m[2],m[3],m[4]].filter(Boolean).join(' '):String(r||'').toUpperCase().trim()};
 let introT=[];
 const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
@@ -1963,7 +2019,7 @@ function setView(v){
 const PI={odo:ICN.odo,mil:ICN.mil,fuel:ICO.fuel,svc:ICO.service,cash:ICN.cash,trip:ICN.trip};
 function renderChrome(){
   const p=S.prof,st=BS(),sv=st.svcInfo,h=new Date().getHours();
-  const pl=[['odo','Odometer',st.cur?kmS(st.cur)+' km':'—',''],['mil','Mileage',st.avg?fx(st.avg)+' km/l':'—',''],['fuel','Fuel',st.tankEst!=null?'≈ '+fx(st.tankEst)+' L':'—',st.tankEst!=null&&st.tank&&st.tankEst/st.tank<=.2?'bad':''],['svc','Service',sv?(sv.left<0?'overdue':'in '+kmS(sv.left)+' km'):'—',sv?(sv.left<0?'bad':sv.left<=300?'warn':''):''],['cash','This month',inr(monthOf(mk(new Date())).t),''],['trip','Rides',String(S.trips.length),'']];
+  const pl=[['odo','Odometer',st.cur?kmS(st.cur)+' km':'add a reading',''],['mil','Mileage',st.avg?fx(st.avg)+' km/l':'after 2 fills',''],['fuel','Fuel',st.tankEst!=null?'≈ '+fx(st.tankEst)+' L':'after 2 fills',st.tankEst!=null&&st.tank&&st.tankEst/st.tank<=.2?'bad':''],['svc','Service',sv?(sv.left<0?'overdue':'in '+kmS(sv.left)+' km'):'not logged',sv?(sv.left<0?'bad':sv.left<=300?'warn':''):''],['cash','This month',inr(monthOf(mk(new Date())).t),''],['trip','Rides',String(S.trips.length),'']];
   $('#pills').innerHTML=pl.map(x=>`<span class="pill ${x[3]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PI[x[0]]}</svg>${x[1]}: <b>${esc(x[2])}</b></span>`).join('');
   const ack=getAck(),n=alerts(st).filter(a=>!ack[a.id]&&a.s!=='info').length;$('#bellN').textContent=n?String(n):'';
   const nm=(p.owner||'').trim();$('#av2').textContent=nm?nm.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase():'R';
@@ -1988,6 +2044,7 @@ $('#vHome').addEventListener('click',e=>{
   const tr=e.target.closest('[data-trip]');if(tr){const t=S.trips.find(x=>x.id===tr.dataset.trip);if(t)tripView(t);return}
   const o=e.target.closest('[data-open]');if(o)openRef(o.dataset.open);
 });
+$('#cyl').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&S.csel){S.csel=null;drawCyl()}});
 $('#cyl').addEventListener('pointerover',e=>{const ck=e.target.closest('[data-ck]');if(ck&&e.pointerType==='mouse'&&S.csel!==ck.dataset.ck){S.csel=ck.dataset.ck;drawCyl()}});
 $('#alMore').onclick=()=>{S.alAll=!S.alAll;renderHome()};
 $('#vTrips').addEventListener('click',e=>{
@@ -2044,7 +2101,7 @@ function upNext(st){
   const li=lastIns();if(li){const due=addY(li.date),dl=daysTo(due);L.push({ic:MI.shield,l:'Insurance',x:dl<0?`${-dl} days late`:`renews ${fmtDs(due)}`,go:'data-go="expense"'})}
   if(st.cur){const nx=Math.ceil((st.cur+1)/5000)*5000;L.push({ic:MI.flag,l:`${kmS(nx)} km milestone`,x:`${kmS(nx-st.cur)} km to go`,go:'data-m="bike"'})}
   const wi=S.items.filter(i=>i.warranty&&daysTo(i.warranty)>=0).sort((a,b)=>a.warranty.localeCompare(b.warranty))[0];
-  if(wi)L.push({ic:MI.gift,l:'Warranty · '+wi.name,x:`${daysTo(wi.warranty)} days left`,go:`data-item="${esc(wi.id)}"`});
+  if(wi)L.push({ic:MI.gift,l:'Warranty · '+shortN(wi.name),x:`${daysTo(wi.warranty)} days left`,go:`data-item="${esc(wi.id)}"`});
   L.push({ic:MI.book,l:'View logbook',x:'',go:'data-m="bike"'});
   let top;
   if(sv){const span=Math.max(1,sv.due-sv.from),used=Math.min(1,Math.max(0,(st.cur-sv.from)/span));
@@ -2057,10 +2114,15 @@ function upNext(st){
 }
 function mHome(st,al){
   const p=S.prof,last=tripsSorted()[0],lf=st.lastFuel,c=last?tripCalc(last):null;
-  let h=`<div class="mpw">${last?`<button type="button" class="mpill" data-trip="${esc(last.id)}"><span>${esc(last.from)} → ${esc(last.to)}</span>${ARR}</button>`:`<button type="button" class="mpill" data-qa="trip"><span>Add your first ride</span>${ARR}</button>`}</div>`;
-  h+=`<h2 class="mh"><img src="bike.jpg" alt="">${esc(p.name||'My bike')}</h2>`;
   const fl=st.tankEst!=null&&st.tank?st.tankEst/st.tank:null;
-  h+=`<div class="mc"><h3>${st.cur?kmS(st.cur)+' km on the clock':'Note the odometer'}</h3><p class="ln">${SV(ICO.fuel)}${st.tankEst!=null?`About ${fx(st.tankEst)} L in the tank${st.avg?' · '+kmS(st.tankEst*st.avg)+' km range':''}`:'Fuel level shows after two full-tank fills'}</p>${fl!=null?`<div class="mbar ${fl<=.2?'crit':'fuel'}"><i style="width:${(fl*100).toFixed(0)}%"></i></div>`:''}</div>`;
+  const bn=(p.name||'My bike').trim(),mm=bn.match(/^(ktm|honda|bajaj|tvs|yamaha|suzuki|hero|royal enfield|kawasaki|triumph|bmw|ducati|harley-davidson|jawa|yezdi|aprilia|benelli|hyosung)\b/i),rg=fmtReg(p.reg);
+  let h=`<button type="button" class="mhero" data-m="bike" aria-label="Open your bike"><img src="bike.jpg" alt=""><span class="sd"></span>
+   <span class="tx">${mm?`<span class="mk">${esc(mm[0].toUpperCase())}</span>`:''}<b>${esc(mm?bn.slice(mm[0].length).trim()||bn:bn)}</b>${rg?`<span class="plt">${esc(rg)}</span>`:''}</span>
+   <span class="s3"><span><b>${st.cur?kmS(st.cur):'—'}</b><small>km on the clock</small></span><span><b>${st.avg?fx(st.avg):'—'}</b><small>km/l average</small></span><span><b>${st.tankEst!=null?fx(st.tankEst):'—'}</b><small>litres in tank</small></span></span>
+   ${fl!=null?`<span class="fb"><i style="width:${(fl*100).toFixed(0)}%" class="${fl<=.2?'lo':''}"></i></span>`:''}</button>`;
+  if(st.tankEst!=null&&st.avg)h+=`<p class="mrange">${SV(ICO.fuel)}About <b>${kmS(st.tankEst*st.avg)} km</b> of range left</p>`;
+  if(last)h+=`<button type="button" class="mlast" data-trip="${esc(last.id)}"><span class="mp">${staticMap(last,160,120)}</span><span class="tx"><small>Last ride · ${esc(fmtDs(c.s))}</small><b>${esc(last.from)} → ${esc(last.to)}</b><span>${c.km?kmS(c.km)+' km':''}${c.mins?' · '+esc(hmFmt(c.mins)):''}</span></span>${CHV}</button>`;
+  else h+=`<button type="button" class="mlast" data-qa="trip"><span class="tx"><small>Rides</small><b>Add your first ride</b><span>It draws on the map by itself</span></span>${CHV}</button>`;
   if(lf){const chips=[N(lf.litres)?fx(N(lf.litres),2)+' L':'',N(lf.amount)?inr(N(lf.amount)):'',N(lf.odo)?kmS(N(lf.odo))+' km':'',fmtDs(lf.date)].filter(Boolean);
     h+=`<button type="button" class="mc" data-open="bike:${esc(lf.id)}"><h4>${SV(ICO.fuel)}Last fill${lf.place?` · ${esc(lf.place)}`:''}</h4><p class="stt"><i></i>${lf.full?'Full tank':'Top-up'}${st.avg?` · <em>${fx(st.avg)} km/l average</em>`:''}</p><div class="chs">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</div></button>`}
   else h+=`<button type="button" class="mc" data-qa="fuel"><h4>${SV(ICO.fuel)}Log your first fill</h4><p class="stt off"><i></i>Fill to the brim and note the odometer</p></button>`;
@@ -2070,10 +2132,10 @@ function mHome(st,al){
   if(a)h+=`<div class="hl ${a.s}" id="mAl"><h3>${esc(a.t)}<button type="button" class="op" data-go="${esc(a.go)}">Open</button></h3><p>${esc(a.d)}</p>
     <div class="hla"><button type="button" class="hb" data-ack="${esc(a.id)}">${SV(MI.check,2.2)}Mark done</button>${al.length>1?`<span>${al.length-1} more below</span>`:''}</div>
     ${al.slice(1,5).map(x=>`<button type="button" class="hr" data-go="${esc(x.go)}"><span>${esc(x.t)}</span>${CHV}</button>`).join('')}</div>`;
-  else h+=`<div class="hl ok" id="mAl"><h3>All clear</h3><p>${SV(MI.check,2.2)}Nothing needs attention right now</p></div>`;
+  else h+=`<div class="hl ok sm" id="mAl"><p>${SV(MI.check,2.2)}<b>All clear</b> · nothing needs attention</p></div>`;
   // newest item, like a hotel card
   const it=[...S.items].filter(i=>i.bought).sort((a,b)=>b.bought.localeCompare(a.bought))[0];
-  if(it)h+=`<button type="button" class="mc" data-item="${esc(it.id)}"><span class="bd"><span class="ic">${glyph(it.cat||'Other')}</span><span><b>${esc(it.name)}</b><small>Bought ${esc(fmtDs(it.bought))}${it.warranty?` ${ARRc} warranty to ${esc(fmtD(it.warranty))}`:''}</small></span></span><div class="chs">${[it.location,it.cat,N(it.price)?inr(N(it.price)):''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div></button>`;
+  if(it)h+=`<button type="button" class="mc" data-item="${esc(it.id)}"><span class="bd"><span class="ic">${glyph(it.cat||'Other')}</span><span><b>${esc(shortN(it.name))}</b><small>Bought ${esc(fmtDs(it.bought))}${it.warranty?` ${ARRc} warranty to ${esc(fmtD(it.warranty))}`:''}</small></span></span><div class="chs">${[it.location,it.cat,N(it.price)?inr(N(it.price)):''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div></button>`;
   h+=`<h2 class="msec">Money and mileage</h2>`;
   $('#mHome').innerHTML=h;
 }
@@ -2095,9 +2157,9 @@ function mInv(){
   const B=S.items.filter(i=>i.battChanged).sort((a,b)=>a.battChanged.localeCompare(b.battChanged));
   let h='';
   if(W.length)h+=`<h2 class="msec">Warranties</h2>`+W.map(i=>{const dl=daysTo(i.warranty),span=i.bought?Math.max(1,Math.round((pd(i.warranty)-pd(i.bought))/864e5)):365,used=Math.min(span,Math.max(0,span-dl));
-    return `<button type="button" class="acc" data-item="${esc(i.id)}"><div class="h"><span class="lg">${glyph(i.cat||'Other')}</span><b>${esc(i.name)}</b><span class="tier ${dl<=30?'r':''}">${dl<=30?'Ending':'Covered'}</span></div><div class="big">${dl.toLocaleString('en-IN')} days<small> left</small></div><div class="abar ${dl<=30?'r':'g'}"><i style="width:${(used/span*100).toFixed(1)}%"></i></div><small class="ft">${used.toLocaleString('en-IN')} / ${span.toLocaleString('en-IN')} days used · until ${esc(fmtD(i.warranty))}</small></button>`}).join('');
+    return `<button type="button" class="acc" data-item="${esc(i.id)}"><div class="h"><span class="lg">${glyph(i.cat||'Other')}</span><b>${esc(shortN(i.name))}</b><span class="tier ${dl<=30?'r':'g'}">${dl<=30?'Ending':'Covered'}</span></div><div class="big">${dl.toLocaleString('en-IN')} days<small> left</small></div><div class="abar ${dl<=30?'r':'g'}"><i style="width:${(used/span*100).toFixed(1)}%"></i></div><small class="ft">${used.toLocaleString('en-IN')} / ${span.toLocaleString('en-IN')} days used · until ${esc(fmtD(i.warranty))}</small></button>`}).join('');
   if(B.length)h+=`<h2 class="msec">Batteries</h2>`+B.map(i=>{const d=-daysTo(i.battChanged),mo=Math.floor(d/30.4);
-    return `<button type="button" class="acc" data-item="${esc(i.id)}"><div class="h"><span class="lg">${SV(MI.batt)}</span><b>${esc(i.name)}</b><span class="tier ${d>=365?'r':'b'}">${esc(i.battery||'Battery')}</span></div><div class="big">${mo<1?d+' days':mo+' month'+(mo===1?'':'s')}<small> since the change</small></div><div class="abar ${d>=365?'r':'b'}"><i style="width:${Math.min(100,d/365*100).toFixed(1)}%"></i></div><small class="ft">Changed ${esc(fmtD(i.battChanged))} · ${d>=365?'due for a swap':'about a year per cell'}</small></button>`}).join('');
+    return `<button type="button" class="acc" data-item="${esc(i.id)}"><div class="h"><span class="lg">${SV(MI.batt)}</span><b>${esc(shortN(i.name))}</b><span class="tier ${d>=365?'r':'b'}">${esc(i.battery||'Battery')}</span></div><div class="big">${mo<1?d+' days':mo+' month'+(mo===1?'':'s')}<small> since the change</small></div><div class="abar ${d>=365?'r':'b'}"><i style="width:${Math.min(100,d/365*100).toFixed(1)}%"></i></div><small class="ft">Changed ${esc(fmtD(i.battChanged))} · ${d>=365?'due for a swap':'about a year per cell'}</small></button>`}).join('');
   if(h)h+=`<h2 class="msec">All items</h2>`;
   $('#mInv').innerHTML=h;
 }
@@ -2129,8 +2191,8 @@ function tripViewM(t){
   const chip=(ic,x)=>`<span>${SV(ic)}${esc(x)}</span>`;
   const ride=(ph?`<button type="button" class="rcard" data-tp-go="route" aria-label="Open the route">${staticMap(t,640,220)}<span>${SV(MI.road)}${esc(t.from)} → ${esc(t.to)} · ${c.km?kmS(c.km)+' km':''}</span></button>`:'')+`<div class="tsh"><h3>${esc(t.from)}<span class="dotarr">${ARR}</span>${esc(t.to)}</h3><span class="cp">${esc(fmtDs(c.s))}</span></div>
     <div class="mc2"><h4>${SV(MI.bike)}${esc(p.name||'My bike')}<span class="tag">${esc(kind)}</span></h4><div class="chs2">${reg?chip(MI.list,reg):''}${N(t.startOdo)||N(t.endOdo)?chip(ICN.odo,`${N(t.startOdo)?kmS(N(t.startOdo)):'—'} → ${N(t.endOdo)?kmS(N(t.endOdo)):'—'} km`):''}</div></div>
-    <div class="mc2"><div class="tt"><div><div class="tm ${t.startTime?'':'no'}">${esc(t.startTime||'--:--')}</div><div class="pl"><i class="pdot"></i>${esc(t.from)}</div></div><div class="mid">${SV(MI.bike)}</div><div><div class="tm ${t.endTime?'':'no'}">${esc(t.endTime||'--:--')}</div><div class="pl">${esc(t.to)}<i class="pdot b"></i></div></div></div>
-      <div class="sub2">${esc(dl)}</div>${!t.startTime||!t.endTime?'<p class="hint">Add the start and arrival times in Edit trip.</p>':''}</div>
+    <div class="mc2"><div class="tt ${t.startTime||t.endTime?'':'nt'}"><div>${t.startTime?`<div class="tm">${esc(t.startTime)}</div>`:''}<div class="pl"><i class="pdot"></i>${esc(t.from)}</div></div><div class="mid"><i class="ln"></i>${SV(MI.bike)}<i class="ln"></i></div><div>${t.endTime?`<div class="tm">${esc(t.endTime)}</div>`:''}<div class="pl">${esc(t.to)}<i class="pdot b"></i></div></div></div>
+      <div class="sub2">${esc(dl)}</div>${!t.startTime||!t.endTime?`<button type="button" class="addt" data-tedit>${SV(MI.clock,2)}${t.startTime||t.endTime?'Add the missing time':'Add start and arrival times'}</button>`:''}</div>
     <div class="mc2 f3"><div><b>${c.mins?esc(hmFmt(c.mins)):'—'}</b><small>Ride time</small></div><div><b>${c.km?kmS(c.km):'—'}<em> km</em></b><small>Distance</small></div><div><b>${c.speed?Math.round(c.speed):'—'}<em> km/h</em></b><small>Average</small></div></div>
     ${t.notes?`<div class="mc2"><h4>${SV(MI.list)}Notes</h4><p class="nt">${esc(t.notes)}</p></div>`:''}`;
   const route=`<div class="rmap"><div class="mapw" id="tdMap"></div></div>
@@ -2154,6 +2216,7 @@ function tripViewM(t){
   form.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{TV.tab=b.dataset.tp;form.querySelectorAll('[data-tp]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));form.querySelectorAll('.tp').forEach(x=>x.hidden=x.dataset.p!==TV.tab);if(TV.tab==='route')mapOn()});
   form.querySelectorAll('[data-tp-go]').forEach(b=>b.onclick=()=>{const x=form.querySelector(`[data-tp="${b.dataset.tpGo}"]`);if(x)x.click();try{form.querySelector('.t3').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}});
   form.querySelectorAll('[data-fill]').forEach(b=>b.onclick=()=>{const x=S.bike.find(r=>r.id===b.dataset.fill);if(x)bikeSheet(x)});
+  form.querySelectorAll('[data-tedit]').forEach(b=>b.onclick=()=>tripSheet(t));
   const ad=form.querySelector('.th .add');if(ad)ad.onclick=()=>$('#tPhoto').click();
   $('#tEdit').onclick=()=>tripSheet(t);
   $('#tCopy').onclick=async()=>{try{await navigator.clipboard.writeText(sum);toast('Trip summary copied')}catch(e){toast('Copy was blocked')}};
