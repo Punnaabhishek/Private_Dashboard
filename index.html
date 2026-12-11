@@ -863,8 +863,7 @@ dialog.wide .td-map{height:36dvh}
 .td-act #tEdit{order:9;margin-top:16px;border:1px solid #34343a;border-radius:14px;justify-content:center;background:#1d1d20;font-weight:600}
 .td-act #tEdit::after{display:none}
 }
-/* phone ride screen */
-@media(max-width:600px){
+/* ride screen, phone and laptop */
 dialog.tm{background:#121214}
 .th{position:relative;height:min(62dvh,520px);overflow:hidden;background:var(--sea);color:#fff;isolation:isolate}
 .th>img,.th>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
@@ -883,8 +882,8 @@ dialog.tm{background:#121214}
 .mini svg{position:absolute;inset:0;width:100%;height:100%}
 .mtc .mini{top:14px;right:14px;width:84px;height:84px;cursor:inherit}
 .rcard{position:relative;display:block;width:100%;height:170px;border-radius:20px;overflow:hidden;border:0;padding:0;background:var(--sea);margin:14px 0 0;cursor:pointer;color:#fff;text-align:left}
-.rcard svg:first-child{position:absolute;inset:0;width:100%;height:100%}
-.rcard>span{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:9px;background:#0c0c0ecc}
+.rcard>svg{position:absolute;inset:0;width:100%;height:100%}
+.rcard>svg{background:var(--sea)}.rcard>span{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:9px;background:#0c0c0ecc}
 .rcard>span svg{width:15px;height:15px;color:#38a8ff}
 .t3{display:flex;gap:8px;margin-bottom:6px}
 .t3 button{border:0;border-radius:999px;padding:10px 18px;font:500 16.5px "Inter",sans-serif;background:#1f1f22;color:#d8d8dc;cursor:pointer}
@@ -922,7 +921,14 @@ button.mc2{cursor:pointer}
 .tot span{color:#bfe9cf}.tot b{font:600 22px "Inter Tight",sans-serif;color:#5fe39a}
 .tda{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .tda .btn{justify-content:center;min-height:50px;border-radius:14px;background:#1d1d20;border:1px solid #34343a;color:var(--ink);font-weight:600}
-}
+.mrow{display:flex;align-items:center;gap:11px;width:100%;padding:14px 0 13px;border:0;border-top:1px solid #29292e;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.mrow>svg:first-child{width:18px;height:18px;color:#cfcfd4;flex:none}
+.mrow .lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .chev{width:16px;height:16px;color:#cfcfd4;flex:none;margin-left:auto}
+.arc{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#ffffff2e;color:#fff;flex:none}
+.arc svg{width:9px;height:9px}
+.tc .mini{top:14px;right:14px;width:80px;height:80px;cursor:inherit}
+@media(min-width:601px){dialog.wide.tm{width:min(720px,calc(100vw - 24px))}.th{height:380px}.tdm{padding:18px 24px 28px}.rcard{height:220px}.rmap{height:420px}}
 </style>
 </head>
 <body>
@@ -1805,8 +1811,8 @@ const tripsSorted=()=>[...S.trips].filter(t=>t&&t.start).sort((a,b)=>b.start.loc
 const ARR='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6M6.5 3.5 9 6 6.5 8.5"/></svg>';
 let AS=null;
 const blob=id=>'/_blob/'+encodeURIComponent(id);
-function staticMap(t){
-  if(!MP.d)return'';const g=tripGeo(t),W=400,H=310,vb=fitVB(geoPts(g),W,H,2.3,110),s=vb[2]/W;
+function staticMap(t,W=400,H=310){
+  if(!MP.d)return'';const g=tripGeo(t),vb=fitVB(geoPts(g),W,H,2.3,110),s=vb[2]/W;
   return `<svg viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="sea" x="-3000" y="-3000" width="8000" height="8000"/><use href="#gBase"/>${routeLayer([t],t,s,vb,{labels:false,pulse:false,ctx:true})}</svg>`;
 }
 function renderTrips(){
@@ -1837,11 +1843,11 @@ function renderTrips(){
     else if(JM.sig!==sig){JM.sig=sig;jMap.fit()}else jMap.draw()}
   // cards
   $('#jList').innerHTML=list.length?`<div class="tcards">${list.map((t,i)=>{const c=cs[i];
-    return `<button type="button" class="tc ${t.id===S.jsel?'on':''}" data-trip="${esc(t.id)}">${t.photo?`<img src="${esc(phSrc(t.photo))}" alt="" loading="lazy">`:staticMap(t)}<div class="in"><div class="fr">From ${esc(t.from)}</div><h3>${esc(t.to)}</h3><div class="dt">${esc(fmtDs(c.s))}${c.e!==c.s?`<span class="arr">${ARR}</span>${esc(fmtDs(c.e))}`:''}${t.startTime?' · '+esc(t.startTime):''}</div><div class="ps">${c.km?`<span>${kmS(c.km)} km</span>`:''}${c.mins?`<span>${esc(hmFmt(c.mins))}</span>`:''}${c.fills.length?`<span>${c.fills.length} fill${c.fills.length===1?'':'s'}</span>`:''}${t.track?'<span>GPS route</span>':''}</div></div></button>`}).join('')}</div>`:`<div class="quick"><h3>No rides${S.jy?' in '+esc(S.jy):' yet'}</h3><p>Each ride becomes a card with its route drawn on the map of India.</p><button class="btn pri" type="button" data-jnew="1">Add a trip</button></div>`;
+    return `<button type="button" class="tc ${t.id===S.jsel?'on':''}" data-trip="${esc(t.id)}">${t.photo&&phSrc(t.photo)?`<img src="${esc(phSrc(t.photo))}" alt="" loading="lazy"><span class="mini">${staticMap(t)}</span>`:staticMap(t)}<div class="in"><div class="fr">From ${esc(t.from)}</div><h3>${esc(t.to)}</h3><div class="dt">${esc(fmtDs(c.s))}${c.e!==c.s?`<span class="arr">${ARR}</span>${esc(fmtDs(c.e))}`:''}${t.startTime?' · '+esc(t.startTime):''}</div><div class="ps">${c.km?`<span>${kmS(c.km)} km</span>`:''}${c.mins?`<span>${esc(hmFmt(c.mins))}</span>`:''}${c.fills.length?`<span>${c.fills.length} fill${c.fills.length===1?'':'s'}</span>`:''}${t.track?'<span>GPS route</span>':''}</div></div></button>`}).join('')}</div>`:`<div class="quick"><h3>No rides${S.jy?' in '+esc(S.jy):' yet'}</h3><p>Each ride becomes a card with its route drawn on the map of India.</p><button class="btn pri" type="button" data-jnew="1">Add a trip</button></div>`;
 }
 const TV={t:null,on:false,m:null};
 function tripView(t){
-  if(MQ.matches)return tripViewM(t);
+  return tripViewM(t);
   t=S.trips.find(x=>x.id===t.id)||t;S.jsel=t.id;TV.t=t;TV.on=true;
   const c=tripCalc(t),p=S.prof,d0=pd(c.s);
   const kind=c.days>1?`${c.days} days`:t.startTime&&t.endTime&&t.endTime<t.startTime?'Overnight':(t.startTime&&+t.startTime.slice(0,2)>=19)?'Night ride':'Day ride';
@@ -2121,7 +2127,7 @@ function tripViewM(t){
   const d0=pd(c.s),dl=d0.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const sum=`${t.from} → ${t.to}\n${fmtD(c.s)}${c.e!==c.s?' to '+fmtD(c.e):''}${t.startTime?'\n'+t.startTime+(t.endTime?' → '+t.endTime:''):''}\n${kmS(c.km)} km${c.mins?' · '+hmFmt(c.mins):''}${c.burnt?' · ≈ '+fx(c.burnt)+' L petrol':''}\n${p.name||'My bike'}`;
   const chip=(ic,x)=>`<span>${SV(ic)}${esc(x)}</span>`;
-  const ride=(ph?`<button type="button" class="rcard" data-tp-go="route" aria-label="Open the route">${staticMap(t)}<span>${SV(MI.road)}${esc(t.from)} → ${esc(t.to)} · ${c.km?kmS(c.km)+' km':''}</span></button>`:'')+`<div class="tsh"><h3>${esc(t.from)}<span class="dotarr">${ARR}</span>${esc(t.to)}</h3><span class="cp">${esc(fmtDs(c.s))}</span></div>
+  const ride=(ph?`<button type="button" class="rcard" data-tp-go="route" aria-label="Open the route">${staticMap(t,640,220)}<span>${SV(MI.road)}${esc(t.from)} → ${esc(t.to)} · ${c.km?kmS(c.km)+' km':''}</span></button>`:'')+`<div class="tsh"><h3>${esc(t.from)}<span class="dotarr">${ARR}</span>${esc(t.to)}</h3><span class="cp">${esc(fmtDs(c.s))}</span></div>
     <div class="mc2"><h4>${SV(MI.bike)}${esc(p.name||'My bike')}<span class="tag">${esc(kind)}</span></h4><div class="chs2">${reg?chip(MI.list,reg):''}${N(t.startOdo)||N(t.endOdo)?chip(ICN.odo,`${N(t.startOdo)?kmS(N(t.startOdo)):'—'} → ${N(t.endOdo)?kmS(N(t.endOdo)):'—'} km`):''}</div></div>
     <div class="mc2"><div class="tt"><div><div class="tm ${t.startTime?'':'no'}">${esc(t.startTime||'--:--')}</div><div class="pl"><i class="pdot"></i>${esc(t.from)}</div></div><div class="mid">${SV(MI.bike)}</div><div><div class="tm ${t.endTime?'':'no'}">${esc(t.endTime||'--:--')}</div><div class="pl">${esc(t.to)}<i class="pdot b"></i></div></div></div>
       <div class="sub2">${esc(dl)}</div>${!t.startTime||!t.endTime?'<p class="hint">Add the start and arrival times in Edit trip.</p>':''}</div>
