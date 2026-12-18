@@ -1232,6 +1232,8 @@ function bikeStats(){
   let tankEst=null;const tank=N(S.prof.tank);
   const lf=[...fuels].reverse().find(f=>f.full&&N(f.odo)>0);
   if(lf&&tank>0&&avg>0){const added=fuels.slice(fuels.indexOf(lf)+1).reduce((s,f)=>s+N(f.litres),0);tankEst=Math.max(0,Math.min(tank,tank+added-(cur-N(lf.odo))/avg))}
+  const rr=all.filter(e=>e.type==='odo'&&N(e.range)>0&&N(e.odo)>0&&(!lastFuel||N(e.odo)>=N(lastFuel.odo))).sort((a,b)=>N(b.odo)-N(a.odo))[0];
+  if(rr&&avg>0){const left=Math.max(0,N(rr.range)-(cur-N(rr.odo)));tankEst=Math.min(tank||99,left/avg)}
   // service
   const ls=all.filter(e=>e.type==='service'&&N(e.odo)>0).sort((a,b)=>N(b.odo)-N(a.odo))[0];
   let svcInfo=null;
@@ -1419,6 +1421,7 @@ function bikeSheet(e,isNew){
   if(type==='service')body+=fld('amount','Bill',e.amount,{type:'number',im:'decimal',unit:'₹',step:'any',af:1})+fld('next','Next service at',e.next,{type:'number',im:'decimal',unit:'km',step:'any',ph:'default +'+(S.prof.interval||3000)})+fld('place','Workshop',e.place,{w:1,ph:'e.g. authorised service centre'})+area('work','Work done',e.work,'Oil change, chain lube, brake pads…');
   if(type==='trip')body+=sel('which','Trip',['Trip 1','Trip 2'],e.which||'Trip 1')+fld('dist','Distance',e.dist,{type:'number',im:'decimal',unit:'km',step:'any',req:1,af:1})+fld('cons','Average consumption',e.cons,{type:'number',im:'decimal',unit:'L/100',step:'any',req:1})+fld('speed','Average speed',e.speed,{type:'number',im:'decimal',unit:'km/h',step:'any'})+`<div class="calc" id="tcalc"></div>`;
   if(type==='expense')body+=sel('cat','Category',EXP,e.cat||'Insurance')+fld('amount','Amount',e.amount,{type:'number',im:'decimal',unit:'₹',step:'any',req:1,af:1});
+  if(type==='odo')body+=fld('range','Range on the bike display (optional)',e.range,{type:'number',im:'decimal',unit:'km',ph:'e.g. 60',step:'any'});
   if(type!=='service')body+=area('notes','Notes',e.notes,type==='odo'?'e.g. weekend trip':'');
   const d=isNew?null:delBtn(()=>del('bike',e.id));
   open(head(isNew?'New entry':'Edit entry')+`<div class="sb"><div class="fgrid">${typeSeg}${body}</div><div class="sf">${d?d.html:''}<button class="btn" type="button" data-close>Cancel</button><button class="btn pri" type="submit">Save</button></div></div>`,fd=>{
@@ -1426,6 +1429,7 @@ function bikeSheet(e,isNew){
     if(type==='fuel')Object.assign(r,{amount:N(fd.get('amount')),price:N(fd.get('price'))||(N(fd.get('litres'))?N(fd.get('amount'))/N(fd.get('litres')):0),litres:N(fd.get('litres')),place:(fd.get('place')||'').trim(),full:!!fd.get('full')});
     if(type==='service')Object.assign(r,{amount:N(fd.get('amount')),next:N(fd.get('next'))||null,place:(fd.get('place')||'').trim(),work:(fd.get('work')||'').trim()});
     if(type==='expense')Object.assign(r,{amount:N(fd.get('amount')),cat:fd.get('cat')});
+    if(type==='odo'&&N(fd.get('range'))>0)r.range=N(fd.get('range'));
     if(type==='trip')Object.assign(r,{which:fd.get('which'),dist:N(fd.get('dist')),cons:N(fd.get('cons')),speed:N(fd.get('speed'))||null,amount:0});
     put('bike',r);toast(isNew?'Saved':'Updated');
   });
@@ -1639,7 +1643,7 @@ function renderHome(){
   // recent
   const plate=fmtReg(p.reg);
   const ev=[...S.bike.filter(e=>e.date).map(e=>({d:e.date,t:e.type,id:e.id,k:'bike',a:N(e.amount),
-      html:e.type==='fuel'?`Fuel${N(e.litres)?' <span class="chp">'+fx(N(e.litres),2)+' L</span>':''}${e.place?' at '+esc(e.place):''}`:e.type==='service'?`Service${e.place?' at '+esc(e.place):''}`:e.type==='trip'?`${esc(e.which||'Trip')} <span class="chp">${fx(kmpl(e))} km/l</span>`:e.type==='odo'?`Odometer <span class="chp">${kmS(N(e.odo))} km</span>`:esc(e.cat||'Expense'),
+      html:e.type==='fuel'?`Fuel${N(e.litres)?' <span class="chp">'+fx(N(e.litres),2)+' L</span>':''}${e.place?' at '+esc(e.place):''}`:e.type==='service'?`Service${e.place?' at '+esc(e.place):''}`:e.type==='trip'?`${esc(e.which||'Trip')} <span class="chp">${fx(kmpl(e))} km/l</span>`:e.type==='odo'?`Odometer <span class="chp">${kmS(N(e.odo))} km</span>${N(e.range)?` <span class="chp">${kmS(N(e.range))} km range</span>`:''}`:esc(e.cat||'Expense'),
       sub:[plate&&e.type!=='odo'?plate:'',N(e.odo)&&e.type!=='odo'?(e.approx?'≈ ':'')+kmS(N(e.odo))+' km':''].filter(Boolean).join(' · ')})),
     ...S.trips.filter(t=>t.start).map(t=>({d:t.start,t:'trip',id:t.id,k:'trips',a:N(t.other),html:`Rode ${esc(t.from)} → ${esc(t.to)} <span class="chp">${kmS(tripCalc(t).km)} km</span>`,sub:''})),
     ...S.items.filter(i=>i.bought).map(i=>({d:i.bought,t:'item',id:i.id,k:'items',a:N(i.price),cat:i.cat,html:`Bought ${esc(i.name)}${i.model?' <span class="chp">'+esc(i.model)+'</span>':''}`,sub:i.cat||''}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6);
