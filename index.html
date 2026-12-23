@@ -1232,8 +1232,8 @@ function bikeStats(){
   let tankEst=null;const tank=N(S.prof.tank);
   const lf=[...fuels].reverse().find(f=>f.full&&N(f.odo)>0);
   if(lf&&tank>0&&avg>0){const added=fuels.slice(fuels.indexOf(lf)+1).reduce((s,f)=>s+N(f.litres),0);tankEst=Math.max(0,Math.min(tank,tank+added-(cur-N(lf.odo))/avg))}
-  const rr=all.filter(e=>e.type==='odo'&&N(e.range)>0&&N(e.odo)>0&&(!lastFuel||N(e.odo)>=N(lastFuel.odo))).sort((a,b)=>N(b.odo)-N(a.odo))[0];
-  if(rr&&avg>0){const left=Math.max(0,N(rr.range)-(cur-N(rr.odo)));tankEst=Math.min(tank||99,left/avg)}
+  const rr=all.filter(e=>e.type==='odo'&&N(e.range)>0&&N(e.odo)>0&&(!lf||e.date>=lf.date)).sort((a,b)=>b.date.localeCompare(a.date)||N(b.odo)-N(a.odo))[0];
+  if(rr&&avg>0){const add2=fuels.filter(f=>f.date>rr.date||(f.date===rr.date&&N(f.odo)>N(rr.odo))).reduce((s,f)=>s+N(f.litres),0);tankEst=Math.max(0,Math.min(tank||99,N(rr.range)/avg+add2-(cur-N(rr.odo))/avg))}
   // service
   const ls=all.filter(e=>e.type==='service'&&N(e.odo)>0).sort((a,b)=>N(b.odo)-N(a.odo))[0];
   let svcInfo=null;
